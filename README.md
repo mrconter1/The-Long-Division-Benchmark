@@ -1,4 +1,6 @@
-### The Long Division Benchmark
+# The Long Division Benchmark
+
+Tests whether LLMs can carry out long division by hand to a growing number of decimal places, as a simple, scalable measure of how well they use long contexts.
 
 #### Motivation
 
@@ -37,6 +39,19 @@ Each entry in the results table represents the percentage of correct answers for
 [benchmark.py](./benchmark.py) tests different models by generating long division problems and evaluating the models' ability to solve them accurately. The process involves creating a division problem, posing it to the model, and then verifying the precision of the model's answer.
 
 To ensure long division problems with terminating decimals, the question creation process involves three main steps. First, an integer **A** is generated based on the specified number of digits. Next, a decimal number **B** with a finite number of decimal places is generated. Finally, the integer **A** and the decimal **B** are multiplied to calculate **C**, ensuring that dividing **C** by **A** results in **B**, thereby guaranteeing a non-repeating finite decimal.
+
+### Running
+
+Requires Python 3, `openai` and `google-generativeai`, and API keys for both:
+
+```
+pip install openai google-generativeai
+export OPENAI_API_KEY=...
+export GOOGLE_API_KEY=...
+python benchmark.py
+```
+
+The models, samples per length and maximum length are set in `benchmark.py`. The results above are from June 2024.
 
 ### Conclusion
 
